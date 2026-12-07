@@ -58,7 +58,7 @@ def sum_product_variable_elimination(pgm: PGM, query_rvs=set(), evidence=dict(),
     
     Return a factor representation of the (unnormalised) distribution over Q given E=e.
     That is, 
-        P(Q, E=e) = \sum_W P(W, Q, E=e)
+        P(Q, E=e) = sum_W P(W, Q, E=e)
         where W is the complement of union(Q, E) in X. 
 
     pgm: the model we are performing VE for

@@ -1,5 +1,5 @@
 from pgmini.m1 import OutcomeSpace, DAG, enumerate_joint_assignments, d_separation
-from pgmini.m2 import TabularFactor, UGraph 
+from pgmini.m2 import Factor, TabularFactor, UGraph 
 from pgmini.m2 import separation as u_separation
 from pgmini.m3 import TabularCPDFactor
 from tabulate import tabulate
@@ -122,7 +122,7 @@ class MarkovNetwork(PGM):
         nodes = []
         edges = []
         for factor in self.factors:
-            if not isinstance(factor, TabularFactor):
+            if not isinstance(factor, Factor):
                 raise ValueError("MNs are parameterised by non-negative factors, in this course they must be tabular.")
             for rv, outcome_space in factor.outcome_spaces.items():
                 nodes.append(rv)                
