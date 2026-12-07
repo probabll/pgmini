@@ -227,7 +227,7 @@ class TabularLogFactor(Factor):
         """
         Return a globally normalized factor (same as marginalize(self.scope) but implemented more directly).
         """
-        log_Z = np.logaddexp.reduce(self.values)
+        log_Z = np.logaddexp.reduce(self.values, axis=None)
         return TabularLogFactor(self.scope, self.outcome_spaces, self.values - log_Z)        
 
     def display(self, tablefmt="markdown", factor_name="Value", exp_value=False):
